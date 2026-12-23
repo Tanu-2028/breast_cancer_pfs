@@ -1,0 +1,6 @@
+Model,Mean C-index,Std
+Cox PH (clinical),0.6135,0.0145
+XGBoost survival:cox,0.595,0.0314
+"XGBoost tuned (all features, shallow)",0.6121,0.0244
+"XGBoost tuned (clinical, depth 3)",0.6113,0.0221
+"XGBoost tuned (clinical, shallow)",0.6108,0.0142
