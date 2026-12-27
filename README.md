@@ -36,4 +36,4 @@ The training data is an observational registry only. The hidden Kaggle test set 
 pip install -r requirements.txt 
 python -m uvicorn backend.main:app --reload'''
 
-Then open 'frontend/index.html' with lie Server.
+Then open 'frontend/index.html' with live Server.
