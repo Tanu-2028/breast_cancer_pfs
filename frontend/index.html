@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Breast Cancer PFS Predictor</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Breast Cancer Progression Risk Predictor</h1>
+            <p class="note">Research prototype for a student project. Not for medical use.</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Patient details</h2>
+                <p class="hint">Leave a field blank to use the typical (median) value.</p>
+
+                <label>Age group
+                    <select id="AGEGROUP">
+                        <option value="">Typical</option>
+                        <option value="1">Under 50</option>
+                        <option value="2">50 to 59</option>
+                        <option value="3">60 to 69</option>
+                        <option value="4">70 to 79</option>
+                        <option value="5">80 and older</option>
+                    </select>
+                </label>
+
+                <label>Cancer stage at baseline
+                    <select id="STAGEBSL">
+                        <option value="">Typical</option>
+                        <option value="0">Stage 0</option>
+                        <option value="1">IA</option>
+                        <option value="2">IB</option>
+                        <option value="3">IIA</option>
+                        <option value="4">IIB</option>
+                        <option value="5">IIIA</option>
+                        <option value="6">IIIB</option>
+                        <option value="7">IIIC</option>
+                        <option value="8">IV</option>
+                    </select>
+                </label>
+
+                <label>ECOG performance status (0 fully active, 4 disabled)
+                    <select id="ECOG_ECOG_LAST">
+                        <option value="">Typical</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </label>
+
+                <label>Number of prior drug treatments
+                    <input type="number" id="PRIORMED_N" min="0" max="10" placeholder="Typical">
+                </label>
+
+                <label>Number of other medications
+                    <input type="number" id="CMCOUNT" min="0" max="60" placeholder="Typical">
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" id="METALOC4"> Metastasis at site 4
+                </label>
+
+                <button id="go">Predict</button>
+                <p id="error" class="error"></p>
+            </section>
+
+            <section class="card" id="result" hidden>
+                <h2>Result</h2>
+                <div class="badge" id="group"></div>
+                <p>Risk score: <strong id="score"></strong></p>
+
+                <h3>Chance of staying progression-free</h3>
+                <div id="bars"></div>
+
+                <h3>Main factors</h3>
+                <p class="hint">Effect compared with a typical patient.</p>
+                <ul id="factors"></ul>
+            </section>>
+        </main>
+
+        <script src="app.js"></script>
+        </body>
+        </html>
